@@ -163,8 +163,9 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: >-
-      Studies wait-free multi-enqueuer multi-dequeuer queue algorithms using stronger primitives
-      or step-complexity-oriented designs beyond bare read/write plus test-and-set.
+      Studies step-complexity-efficient wait-free multi-enqueuer multi-dequeuer queue algorithms
+      using stronger primitives such as compare-and-swap (alongside fetch-and-increment and
+      registers), beyond Common2.
 
   - title: "Impossibility Results for Strong Linearizability: The Difficulty of Consistent Refereeing"
     authors:
@@ -228,7 +229,9 @@ status:
     with three definition-fidelity checks (ram_hardware_read_write, ram_hardware_test_and_set,
     fifo_sequential_example). Scope boundaries: (1) ordinary per-prefix Herlihy-Wing
     linearizability rather than strong linearizability; (2) Execution.Covers completes every
-    invocation started before l, a strictly stronger special case of Herlihy-Wing linearizability;
+    invocation started strictly before l rather than dropping pending calls (a more restrictive
+    completion witness that yields a linearizability predicate equivalent to ordinary
+    Herlihy-Wing linearizability for this total FIFO specification);
     (3) unbounded N-indexed register and test-and-set address spaces, arbitrary finite binary
     words (List Bool, initially []), and no uniform per-operation step-complexity bound across
     histories; (4) existential witness d depends on fixed finite n >= 2; (5) a single-word
@@ -273,8 +276,10 @@ fidelity:
   divergences: >-
     (1) Formalizes ordinary Herlihy-Wing linearizability rather than strong linearizability;
     (2) Execution.Covers requires every invocation started strictly before l to be included in the
-    linearized workload w (strictly stronger than standard Herlihy-Wing linearizability, which
-    also allows omitting incomplete pending calls); (3) register and test-and-set addresses range
+    linearized workload w rather than allowing pending calls to be dropped; because FIFO is total
+    and pending calls have no outgoing Execution.Earlier constraints, this more restrictive
+    completion witness defines a linearizability predicate equivalent to ordinary Herlihy-Wing
+    linearizability; (3) register and test-and-set addresses range
     over N and register words are arbitrary finite bitstrings List Bool rather than fixed-width
     machine words, with no uniform step-complexity bound claimed; (4) proves existence for every
     fixed finite n >= 2 rather than unbounded-concurrency arrival models; (5) strengthens bare

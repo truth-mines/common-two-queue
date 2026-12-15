@@ -23,8 +23,8 @@ individual wait-freedom, and primitive-recursive effectiveness of the local next
 - `Execution.Linearizable` formalizes ordinary Herlihy–Wing linearizability (each finite prefix
   `l` independently admits a legal FIFO linearization), not strong linearizability.
 - `Execution.Covers` includes every invocation started strictly before `l` in the completion `w`
-  (assigning a response to every pending invocation), a strictly stronger special case of
-  Herlihy–Wing linearizability (which also permits dropping pending invocations).
+  (never dropping pending invocations); for this total FIFO specification, restricting the
+  completion witness yields a linearizability predicate equivalent to Herlihy–Wing linearizability.
 - Register and test-and-set addresses range over `ℕ`, register words are arbitrary finite
   bitstrings `Bits := List Bool` (initially `[]`), and no uniform step-complexity bound across
   histories is claimed. The driver witness `d` depends on the fixed finite `n ≥ 2`.
