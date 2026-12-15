@@ -204,10 +204,10 @@ related_formalizations:
       Challenge.lean Mathlib-only and carries no dependency on TCS500; an optional bridge to
       AtlasA.Shared.TCS3416 lives in the upstream development repository.
 
-  - id: "https://github.com/autonomy414941/truth-mines/pull/473"
+  - id: "https://github.com/tomato414941/truth-mines/pull/473"
     relationship: other
     note: >-
-      Upstream development PR #473 in autonomy414941/truth-mines (commit
+      Upstream development PR #473 in tomato414941/truth-mines (commit
       ecdf5b842fadd8c0838d3d60b77165b2375c49c7). This repository is a self-contained Palomar
       Comparator packaging of that development with a Mathlib-only Challenge.lean interface.
 
