@@ -1,0 +1,291 @@
+version: v0.4
+
+project:
+  name: "Wait-Free Linearizable Exact FIFO Queues in Common2"
+  description: >-
+    Machine-checked Lean 4 formalization establishing that for every finite process count n >= 2,
+    there exists a deterministic, wait-free, linearizable, exact FIFO queue driver over arbitrary
+    finite binary payloads using only atomic read/write registers and atomic test-and-set bits
+    (Common2), with a primitive recursive local next-action rule. All operational model definitions
+    in Challenge.lean are defined locally over Mathlib primitives (with zero local project imports).
+    The headline theorem CommonTwoQueue.waitFreeExactFIFO proves existence of a driver d satisfying
+    Effective.ActionRule d (Primrec over Mathlib's standard Primcodable encodings) and
+    Correct RAM.hardware d (ordinary per-prefix Herlihy-Wing linearizability completing every
+    started invocation, plus individual wait-freedom under arbitrary schedules). Three companion
+    theorems (ram_hardware_read_write, ram_hardware_test_and_set, fifo_sequential_example) certify
+    register read/write semantics, test-and-set semantics, and exact sequential FIFO transitions.
+    This positively resolves the unrestricted multi-enqueuer multi-dequeuer exact FIFO queue
+    problem in Common2 highlighted by Attiya, Castañeda, and Hendler (OPODIS 2015,
+    doi:10.4230/LIPIcs.OPODIS.2015.31) and cataloged as TCS-3416, and refutes Li's conjecture
+    (Conjecture 1.2 in David's 2004 MSc thesis) in this operational model. Priority relative to
+    unindexed work outside the cited literature is unverified.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+
+classification:
+  arxiv:
+    - cs.DC
+    - cs.LO
+  msc2020:
+    - "68W15"
+    - "68Q85"
+    - "03D20"
+
+sources:
+  - title: "Wait-free linearizable exact FIFO queues in Common2 (original machine-checked construction)"
+    authors:
+      - Toru Tanaka
+    type: original-proof
+    relationship: other
+    author_endorsement: n/a
+    note: >-
+      Original machine-checked existence proof packaged in this standalone repository, developed
+      with AI-assisted agentic workflows under human supervision by Toru Tanaka (see automation
+      and related_formalizations). Priority relative to unindexed work outside the cited
+      background literature is unverified.
+
+  - title: "Nontrivial and Universal Helping for Wait-Free Queues and Stacks"
+    authors:
+      - Hagit Attiya
+      - Armando Castañeda
+      - Danny Hendler
+    id: "doi:10.4230/LIPIcs.OPODIS.2015.31"
+    type: paper
+    location: "Introduction; OPODIS 2015, LIPIcs vol. 46 (2016), pp. 31:1-31:16"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Poses the unrestricted multi-enqueuer multi-dequeuer wait-free exact FIFO queue problem in
+      Common2 in the introduction and studies helping requirements for queues and stacks.
+
+  - title: "Wait-free linearizable queue implementations"
+    authors:
+      - Matei David
+    id: "https://www.cs.toronto.edu/~matei/docs/msc-thesis.pdf"
+    type: other
+    location: "MSc thesis, University of Toronto (2004), Conjecture 1.2, p. 8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Records Li's conjecture (Conjecture 1.2) asserting impossibility of a wait-free linearizable
+      queue in Common2 and gives single-enqueuer and single-dequeuer constructions.
+
+  - title: "A completeness theorem for a class of synchronization objects"
+    authors:
+      - Yehuda Afek
+      - Eytan Weisberger
+      - Hanan Weisman
+    id: "doi:10.1145/164051.164071"
+    type: paper
+    location: "PODC 1993, pp. 159-170"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Introduces the class Common2 of consensus-number-2 shared-memory synchronization primitives
+      (including test-and-set, fetch-and-add, and swap) and shows test-and-set plus read/write
+      registers are universal within Common2.
+
+  - title: "Common2 extended to stacks and unbounded concurrency"
+    authors:
+      - Yehuda Afek
+      - Eli Gafni
+      - Adam Morrison
+    id: "doi:10.1145/1146381.1146415"
+    type: paper
+    location: "PODC 2006, pp. 218-227 (journal version: Distributed Computing 20(4), 2007, pp. 239-252, doi:10.1007/s00446-007-0023-3)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Implements wait-free linearizable stacks in Common2 and extends Common2 constructions to
+      unbounded concurrency.
+
+  - title: "Two-enqueuer queue in Common2"
+    authors:
+      - David Eisenstat
+    id: "arXiv:0805.0444"
+    type: paper
+    location: "arXiv:0805.0444 (2008; v2 2009)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Constructs a wait-free linearizable queue in Common2 for two enqueuers and arbitrarily many
+      dequeuers.
+
+  - title: "Linearizability: a correctness condition for concurrent objects"
+    authors:
+      - Maurice P. Herlihy
+      - Jeannette M. Wing
+    id: "doi:10.1145/78969.78972"
+    type: paper
+    location: "ACM Transactions on Programming Languages and Systems 12(3), 1990, pp. 463-492"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Defines ordinary linearizability for concurrent data types.
+
+  - title: "Wait-free synchronization"
+    authors:
+      - Maurice Herlihy
+    id: "doi:10.1145/114005.102808"
+    type: paper
+    location: "ACM Transactions on Programming Languages and Systems 13(1), 1991, pp. 124-149"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Establishes the wait-free consensus hierarchy and proves that FIFO queues with arbitrary
+      concurrent dequeuers have consensus number 2.
+
+  - title: "Relaxed Queues and Stacks from Read/Write Operations"
+    authors:
+      - Armando Castañeda
+      - Sergio Rajsbaum
+      - Michel Raynal
+    id: "doi:10.4230/LIPIcs.OPODIS.2020.13"
+    type: paper
+    location: "OPODIS 2020, LIPIcs vol. 184 (2021), pp. 13:1-13:19"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies relaxed queue and stack specifications implementable from read/write operations,
+      contrasting with exact FIFO semantics proved here.
+
+  - title: "Efficient Wait-Free Queue Algorithms with Multiple Enqueuers and Multiple Dequeuers"
+    authors:
+      - Colette Johnen
+      - Adnane Khattabi
+      - Alessia Milani
+    id: "doi:10.4230/LIPIcs.OPODIS.2022.4"
+    type: paper
+    location: "OPODIS 2022, LIPIcs vol. 253 (2023), pp. 4:1-4:19"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies wait-free multi-enqueuer multi-dequeuer queue algorithms using stronger primitives
+      or step-complexity-oriented designs beyond bare read/write plus test-and-set.
+
+  - title: "Impossibility Results for Strong Linearizability: The Difficulty of Consistent Refereeing"
+    authors:
+      - Hagit Attiya
+      - Armando Castañeda
+      - Constantin Enea
+    id: "arXiv:2506.18401"
+    type: paper
+    location: "arXiv:2506.18401 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Establishes impossibility of strongly linearizable wait-free queues in Common2, delimiting
+      the boundary between ordinary linearizability (proved in this repository) and strong
+      linearizability.
+
+  - title: "TCS500, problem TCS-3416: Wait-free exact FIFO queues in Common2"
+    authors:
+      - Michal Koucký
+      - Václav Rozhoň
+    id: "https://vaclavrozhon.github.io/TCS500/index.html#TCS-3416"
+    type: other
+    location: "Problem entry TCS-3416"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Catalogs the unrestricted wait-free exact FIFO queue problem in Common2 in the TCS500
+      collection.
+
+related_formalizations:
+  - id: "https://github.com/vaclavrozhon/TCS500/blob/b8c7c680650176a0e5b4a613c7f16a5b1df24065/Atlas500/GroupA/Shared.lean#L77"
+    relationship: other
+    note: >-
+      Independent published Lean 4 problem statement (AtlasA.Shared.TCS3416 at commit
+      b8c7c680650176a0e5b4a613c7f16a5b1df24065) for TCS-3416. This standalone repository keeps
+      Challenge.lean Mathlib-only and carries no dependency on TCS500; an optional bridge to
+      AtlasA.Shared.TCS3416 lives in the upstream development repository.
+
+  - id: "https://github.com/autonomy414941/truth-mines/pull/473"
+    relationship: other
+    note: >-
+      Upstream development PR #473 in autonomy414941/truth-mines (commit
+      ecdf5b842fadd8c0838d3d60b77165b2375c49c7). This repository is a self-contained Palomar
+      Comparator packaging of that development with a Mathlib-only Challenge.lean interface.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted agentic coding workflows (exact per-session LLM model IDs were not uniformly
+        logged across all sessions of the upstream development) combined with Lean 4 compiler
+        feedback, under human supervision, specification review, and packaging by Toru Tanaka.
+  notes: >-
+    All Lean 4 files and proofs were produced through AI-assisted agentic workflows under human
+    supervision by Toru Tanaka and mechanically verified by the Lean 4 kernel and
+    leanprover/comparator.
+
+status:
+  scope: >-
+    Proves CommonTwoQueue.waitFreeExactFIFO for every fixed finite process count n >= 2 together
+    with three definition-fidelity checks (ram_hardware_read_write, ram_hardware_test_and_set,
+    fifo_sequential_example). Scope boundaries: (1) ordinary per-prefix Herlihy-Wing
+    linearizability rather than strong linearizability; (2) Execution.Covers completes every
+    invocation started before l, a strictly stronger special case of Herlihy-Wing linearizability;
+    (3) unbounded N-indexed register and test-and-set address spaces, arbitrary finite binary
+    words (List Bool, initially []), and no uniform per-operation step-complexity bound across
+    histories; (4) existential witness d depends on fixed finite n >= 2; (5) a single-word
+    finite-instruction-table CommonTwoQueueImpl.Controller is additionally proved inside
+    CommonTwoQueueImpl/Main.lean but omitted from the minimal Challenge.lean interface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: CommonTwoQueue.waitFreeExactFIFO
+      file: CommonTwoQueue.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: CommonTwoQueue.ram_hardware_read_write
+      file: CommonTwoQueue.lean
+      sorry_count: 0
+      axioms:
+        - propext
+      comparator_config: comparator.json
+    - declaration: CommonTwoQueue.ram_hardware_test_and_set
+      file: CommonTwoQueue.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: CommonTwoQueue.fifo_sequential_example
+      file: CommonTwoQueue.lean
+      sorry_count: 0
+      axioms: []
+      comparator_config: comparator.json
+
+fidelity:
+  divergences: >-
+    (1) Formalizes ordinary Herlihy-Wing linearizability rather than strong linearizability;
+    (2) Execution.Covers requires every invocation started strictly before l to be included in the
+    linearized workload w (strictly stronger than standard Herlihy-Wing linearizability, which
+    also allows omitting incomplete pending calls); (3) register and test-and-set addresses range
+    over N and register words are arbitrary finite bitstrings List Bool rather than fixed-width
+    machine words, with no uniform step-complexity bound claimed; (4) proves existence for every
+    fixed finite n >= 2 rather than unbounded-concurrency arrival models; (5) strengthens bare
+    mathematical existence of a driver function with primitive recursiveness
+    (Effective.ActionRule) over Mathlib's standard Primcodable encodings (and internally constructs
+    a single-word Controller in CommonTwoQueueImpl/Main.lean).
+
+review:
+  status: unchecked
+  notes: >-
+    Mechanically verified with Lean 4 (v4.35.0) and leanprover/comparator (both direct and
+    renamed-module checks), audited with Palomar's deterministic standalone checks, and screened
+    by independent cross-vendor editorial review. No independent human peer review has yet been
+    completed.

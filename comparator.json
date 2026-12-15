@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CommonTwoQueue.ram_hardware_read_write",
+    "CommonTwoQueue.ram_hardware_test_and_set",
+    "CommonTwoQueue.fifo_sequential_example",
+    "CommonTwoQueue.waitFreeExactFIFO"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
