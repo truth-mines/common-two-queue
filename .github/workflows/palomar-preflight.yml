@@ -7,11 +7,11 @@ on:
 
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@376657d4d8127a301358b3f10bbcf535307ef954
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      pipeline_commit: 376657d4d8127a301358b3f10bbcf535307ef954
       request_id: preflight001
       mode: full
       execution_profile: palomar-standard-v1

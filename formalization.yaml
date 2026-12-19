@@ -47,6 +47,18 @@ sources:
       and related_formalizations). Priority relative to unindexed work outside the cited
       background literature is unverified.
 
+  - title: "Wait-free FIFO queues from registers and test-and-set"
+    authors:
+      - Toru Tanaka
+    id: "https://hexagonmath.org/2612.02981v1"
+    type: paper
+    location: "Hexagon preprint hexagon:2612.02981v1 (2026-12-16)"
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion informal mathematical exposition of the same construction by the same author,
+      deposited on Hexagon after the Lean 4 formalization was completed.
+
   - title: "Nontrivial and Universal Helping for Wait-Free Queues and Stacks"
     authors:
       - Hagit Attiya
@@ -288,9 +300,15 @@ fidelity:
     a single-word Controller in CommonTwoQueueImpl/Main.lean).
 
 review:
-  status: unchecked
+  status: agent-reviewed
+  reviewers:
+    - "claude-opus-5-5 (2026-12-19 distinct read-only pre-submission six-pass automated editorial review of the Lean formalization and metadata at commit e46e3efc6a638816f86436931ac4fc3b23443c47 against PalomarRegistry/PalomarPolicy commit 2b00c548f7876b418fef2527635f158a73c07948)"
+    - "Deterministic repository audit (schema, live taxonomies, live DOI/arXiv citations, Lean module headers) and GitHub Actions PalomarSubmission mechanical preflight (mode: full, con-ron and nanoda kernels)"
   notes: >-
-    Mechanically verified with Lean 4 (v4.35.0) and leanprover/comparator (both direct and
-    renamed-module checks), audited with Palomar's deterministic standalone checks, and screened
-    by independent cross-vendor editorial review. No independent human peer review has yet been
-    completed.
+    No independent human mathematical peer review has yet been completed; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Separately from the development workflow,
+    the frozen Lean 4.35.0 formalization and specification (commit e46e3efc) underwent a distinct
+    read-only pre-submission six-pass automated editorial review by claude-opus-5-5 against
+    PalomarPolicy commit 2b00c548f7876b418fef2527635f158a73c07948, alongside deterministic
+    standalone audits and mechanical verification by Lean 4.35.0, leanprover/comparator, and
+    PalomarSubmission full preflight (con-ron and nanoda).
